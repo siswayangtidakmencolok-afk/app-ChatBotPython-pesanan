@@ -1,0 +1,94 @@
+.container {
+    max-width: 450px;
+    margin: 20px auto;
+    font-family: "segoe UI", Tahoma, sans-serif;
+    background: #ece5dd;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 600px;
+}
+
+.header {
+    background: #075e54;
+    color: white;
+    padding: 15px;
+    font-size: 18px;
+    text-align: center;
+    font-weight: bold;
+}.header 
+
+.header {
+    background: #075e54;
+    color: white;
+    padding: 15px;
+    font-size: 18px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.bot-msg,
+.user-msg {
+     padding: 10px 14px;
+     margin: 6px 0;
+     border-radius: 10px;
+     max-width: 75%;
+     line-height: 1.4;
+     font-size: 14px;
+     word-wrap: break-word;
+}
+
+.bot-msg {
+  background: #fff;
+  color: #333;
+  align-self: flex-start;
+  border-top-left-radius: 0;
+}
+
+.user-msg {
+  background: #dcf8c6;
+  color: #000;
+  align-self: flex-end;
+  border-top-right-radius: 0;
+}
+
+.input-area {
+  display: flex;
+  padding: 10px;
+  background: #fff;
+  border-top: 1px solid #ccc;
+}
+
+#userInput {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  outline: none;
+}
+
+#sendBtn {
+  background: #075e54;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  margin-left: 10px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.total-harga {
+  font-weight: bold;
+  font-size: 14px;
+  color: #075e54;
+  padding: 10px;
+  text-align: center;
+  background: #fff;
+  border-top: 1px solid #ccc;
+}
+
+

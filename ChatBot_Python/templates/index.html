@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>ChatBot Minimarket</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">🛒 ChatBot Minimarket</div>
+        <div id="chatbox"></div>
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="Ketik pesan di sini...">
+            <button id="sendBtn">➤</button>
+        </div>
+        <div id="total" class="total-harga">Total: Rp0</div>
+    </div>
+
+    <script>
+        const chatbox = document.getElementById("chatbox");
+        const userInput = document.getElementById("userInput");
+        const sendBtn = document.getElementById("sendBtn");
+        const totalBox = document.getElementById("total");
+
+        function appendMessage(message, sender) {
+            const msgDiv = document.createElement("div");
+            msgDiv.className = sender === "bot" ? "bot-msg" : "user-msg";
+            msgDiv.innerHTML = message;
+            chatbox.appendChild(msgDiv);
+            chatbox.scrollTop = chatbox.scrollHeight;
+        }
+
+        async function sendMessage() {
+            const text = userInput.value.trim();
+            if (!text) return;
+
+            appendMessage(text, "user");
+            userInput.value = "";
+
+            const res = await fetch("/chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: text })
+            });
+            const data = await res.json();
+
+            appendMessage(data.reply, "bot");
+            totalBox.innerHTML = "Total: Rp" + data.total;
+        }
+
+        sendBtn.addEventListener("click", sendMessage);
+        userInput.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") sendMessage();
+        });
+
+        // Pesan awal
+        appendMessage("Halo! Selamat datang di Minimarket. Ketik 'menu' untuk melihat daftar menu, 'selesai' untuk checkout, atau 'keluar' untuk keluar.", "bot");
+    </script>
+</body>
+</html>
+
+        
